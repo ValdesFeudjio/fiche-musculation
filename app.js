@@ -46,7 +46,7 @@ function frame(now){requestAnimationFrame(frame);if(!anim||!anim.el.isConnected|
  const q=d.v[c<A+H?0:1];if(anim.cueEl&&q!=anim.cue)anim.cueEl.textContent=anim.cue=q}
 requestAnimationFrame(frame);
 // petits utilitaires d'écran
-const I={back:'<path d="M5 9l7 7 7-7"/>',ok:'<path d="M5 13l4.5 4.5L19 7"/>',home:'<path d="M3 12h18M6 6v12M18 6v12"/>',list:'<path d="M4 6h16M4 12h16M4 18h10"/>',up:'<path d="M3 17l6-6 4 4 8-9M15 6h6v6"/>'},ico=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
+const I={back:'<path d="M5 9l7 7 7-7"/>',ok:'<path d="M5 13l4.5 4.5L19 7"/>',home:'<path d="M3 12h18M6 6v12M18 6v12"/>',glow:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3L7 7M17 17l1.7 1.7M5.3 18.7L7 17M17 7l1.7-1.7"/>',list:'<path d="M4 6h16M4 12h16M4 18h10"/>',up:'<path d="M3 17l6-6 4 4 8-9M15 6h6v6"/>'},ico=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3200)}
 const date=(t,o={weekday:'short',day:'numeric',month:'short'})=>new Date(t).toLocaleDateString('fr-FR',o);
 const clock=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
@@ -122,6 +122,17 @@ addEventListener('pointermove',hover);addEventListener('pointerdown',hover);
 // séance
 let ac,lock;const sound=(f,t=0,l=.12)=>{if(!S0.sound||!ac)return;const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+t;o.frequency.value=f;g.gain.setValueAtTime(.25,s);g.gain.exponentialRampToValueAtTime(.001,s+l);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+l)};
 const wake=async()=>{try{if(S0.cur&&!$('#player').hidden&&!document.hidden)lock=await navigator.wakeLock?.request('screen')}catch{}};document.addEventListener('visibilitychange',wake);
+// mode veille sport : écran noir gardé allumé, lumière qui respire
+const IDLE=30e3;let seen=Date.now();
+function amb(on){const a=$('#amb');if(on&&S0.cur){a.className=day(S0.cur.day).cls;a.hidden=false;if(anim)anim.stop=anim.stop||performance.now();wake();ambTick();a.focus({preventScroll:true})}else if(!a.hidden){a.hidden=true;seen=Date.now();if(S0.cur&&!$('#player').hidden)playSlide()}}
+function ambTick(){const a=$('#amb'),c=S0.cur;if(a.hidden){if(c&&!$('#player').hidden&&!dlg.open&&!document.hidden&&!document.activeElement?.matches('.stp input')&&Date.now()-seen>IDLE)amb(1);return}
+ if(!c)return amb(0);const d=day(c.day),i=c.sets.findIndex((s,q)=>q>=(c.rest?.e??c.i)&&s.some(x=>!x.ok)),n=i<0?c.sets.findIndex(s=>s.some(x=>!x.ok)):i,s=c.rest?Math.max(0,Math.ceil((c.rest.end-Date.now())/1000)):null,over=s===0;
+ a.classList.toggle('go',over);const m=Math.floor(Date.now()/6e4)%4;a.firstElementChild.style.transform=`translate(${[0,8,0,-8][m]}px,${[0,10,-10,0][m]}px)`;
+ $('#am-t').textContent=s==null?clock(Math.floor((Date.now()-c.t)/1000)):over?'Go':clock(s);$('#am-l').textContent=s==null?'Séance en cours':over?'Repos terminé':'Repos';
+ $('#am-n').textContent=n<0?'Toutes les séries sont faites':`${d.ex[n].name}, série ${c.sets[n].findIndex(x=>!x.ok)+1}`;
+ $('#am-w').textContent=lock&&!lock.released?'Touche pour revenir':"Touche pour revenir. L'écran risque de se verrouiller seul sur ce téléphone."}
+setInterval(ambTick,250);
+for(const t of['pointerdown','keydown','scroll'])addEventListener(t,()=>{seen=Date.now();if(t=='pointerdown'&&S0.cur&&(!lock||lock.released))wake()},{capture:true,passive:true});
 const buzz=p=>navigator.vibrate?.(p);
 function start(id){if(S0.cur&&S0.cur.day!=id){const n=day(S0.cur.day).name;return sheet(`<h2>Séance en cours</h2><p>Ta séance de ${n.toLowerCase()} n'est pas terminée.</p><button class="big c" data-a="open">Reprendre ${n.toLowerCase()}</button><button class="big x" data-a="switch" data-d="${id}">L'abandonner et commencer ${day(id).name.toLowerCase()}</button>`,day(S0.cur.day).cls)}
  if(!S0.cur){const d=day(id);S0.cur={day:id,t:Date.now(),i:0,rest:null,sets:d.ex.map((e,i)=>{const p=plan(d,i);return Array.from({length:e.n},(_,j)=>({k:p.k(j),r:p.r(j),ok:false}))})};save()}open()}
@@ -129,10 +140,10 @@ function row(e,i,j,s){const st=(f,v,n)=>`<div class="stp"><button data-a="step" 
  return`<div class="set num ${s.ok?'ok':''}" data-i="${i}" data-j="${j}"><b>${j+1}</b>${st('k',s.k,'Charge')}${st('r',s.r,'Répétitions')}<button class="chk" data-a="check" aria-pressed="${s.ok}" aria-label="Série ${j+1} faite">${ico('ok')}</button></div>`}
 const setsHtml=i=>S0.cur.sets[i].map((s,j)=>row(day(S0.cur.day).ex[i],i,j,s)).join('');
 function open(){dlg.open&&dlg.close();const c=S0.cur,d=day(c.day),p=$('#player');if(p.hidden){history.pushState({p:1},'')}p.className=d.cls;p.hidden=false;document.body.style.overflow='hidden';
- p.innerHTML=`<div class="top"><button class="ic" data-a="close" aria-label="Réduire la séance">${ico('back')}</button><b class="num" id="el">0:00</b><button class="end" data-a="finish">Terminer</button></div><div class="seg">${d.ex.map((e,i)=>`<button data-a="go" data-i="${i}" aria-label="${e.name}"><i><u></u></i></button>`).join('')}</div>
+ p.innerHTML=`<div class="top"><button class="ic" data-a="close" aria-label="Réduire la séance">${ico('back')}</button><b class="num" id="el">0:00</b><button class="ic" data-a="amb" aria-label="Mode veille sport">${ico('glow')}</button><button class="end" data-a="finish">Terminer</button></div><div class="seg">${d.ex.map((e,i)=>`<button data-a="go" data-i="${i}" aria-label="${e.name}"><i><u></u></i></button>`).join('')}</div>
  <div class="track">${d.ex.map((e,i)=>`<article class="slide"><div><button class="demo" data-a="pause" aria-label="Démonstration : ${e.name}. Toucher pour mettre en pause"><span class="fg" style="display:block;height:100%">${svgf(e.key,0)}</span><span class="cue">${e.d.v[0]}</span><span class="mus">${e.d.m}</span></button><h2>${e.name}</h2><p class="meta num">${e.n} × ${e.reps}, repos ${e.rest}</p><p class="last num">${plan(d,i).msg}</p><div class="hd"><span></span><span>${unit(e)}</span><span>répétitions</span><span></span></div><div class="sets">${setsHtml(i)}</div><div class="add"><button data-a="del" data-i="${i}">Retirer une série</button><button data-a="add" data-i="${i}">Ajouter une série</button></div><p class="tip">${e.d.t}</p></div></article>`).join('')}</div><div id="rest" hidden></div>`;
  const t=$('.track',p);let q;t.onscroll=()=>{clearTimeout(q);q=setTimeout(()=>{const i=Math.round(t.scrollLeft/t.clientWidth);if(S0.cur&&i!=S0.cur.i){S0.cur.i=i;save();segs();playSlide()}},70)};
- const i=c.sets.findIndex(s=>s.some(x=>!x.ok));c.i=i<0?0:i;t.scrollLeft=c.i*t.clientWidth;segs();playSlide();rest();tick();wake()}
+ const i=c.sets.findIndex(s=>s.some(x=>!x.ok));c.i=i<0?0:i;t.scrollLeft=c.i*t.clientWidth;segs();playSlide();rest();tick();wake();seen=Date.now()}
 function segs(){const c=S0.cur;$$('.seg button').forEach((b,i)=>{const s=c.sets[i];$('u',b).style.width=(s.length?s.filter(x=>x.ok).length/s.length*100:0)+'%';b.toggleAttribute('aria-current',i==c.i)})}
 function playSlide(){const s=$$('.slide')[S0.cur.i];if(s)play($('.fg',s),day(S0.cur.day).ex[S0.cur.i].key,{cueEl:$('.cue',s)})}
 const goTo=i=>{const t=$('.track');t.scrollTo({left:i*t.clientWidth,behavior:calm.matches?'auto':'smooth'})};
@@ -160,7 +171,7 @@ function check(el){const r=el.closest('.set'),i=+r.dataset.i,j=+r.dataset.j,c=S0
 function setVal(r,f,v){const i=+r.dataset.i,j=+r.dataset.j,a=S0.cur.sets[i],ov=a[j][f];v=f=='r'?Math.round(v):Math.round(v*100)/100;a[j][f]=v;
  // les séries suivantes non faites qui avaient la même valeur suivent
  for(let q=j+1;q<a.length;q++)if(!a[q].ok&&a[q][f]===ov){a[q][f]=v;$(`.set[data-i="${i}"][data-j="${q}"] input[data-f=${f}]`).value=fr(v,2).replace(/\s/g,'')}save();if(S0.cur.rest)rest()}
-function hide(){$('#player').hidden=true;$('#player').innerHTML='';document.body.style.overflow='';lock?.release?.().catch(()=>{});lock=null;render()}
+function hide(){amb(0);$('#player').hidden=true;$('#player').innerHTML='';document.body.style.overflow='';lock?.release?.().catch(()=>{});lock=null;render()}
 const closeP=()=>history.state?.p?history.back():hide();addEventListener('popstate',()=>{if(!$('#player').hidden)hide()});
 function finish(force){const c=S0.cur,left=c.sets.flat().filter(x=>!x.ok).length,n=c.sets.flat().length-left;
  if(!force&&left)return sheet(`<h2>${n?`Il te reste ${left} série${left>1?'s':''}`:'Aucune série cochée'}</h2><p class="soft">${n?'Seules les séries cochées seront enregistrées.':"Il n'y a rien à enregistrer pour l'instant."}</p><button class="big c" data-a="shut">Continuer la séance</button>${n?'<button class="big g" data-a="force">Terminer et enregistrer</button>':''}<button class="big x" data-a="drop">Abandonner sans enregistrer</button>`,day(c.day).cls);
@@ -175,7 +186,7 @@ function info(slot){const[di,i]=slot.split('-'),d=day(di),e=d.ex[i],b=bestOf(e);
 // actions
 const act={
  tab:b=>{tab=b.dataset.t;pick=null;render();scrollTo(0,0)},pick:b=>{pick=b.dataset.d;render();$(`.pl[data-d=${pick}]`).focus({preventScroll:true})},
- start:b=>start(b.dataset.d),open:()=>open(),switch:b=>{S0.cur=null;dlg.close();start(b.dataset.d)},close:closeP,finish:()=>finish(),force:()=>finish(1),shut:()=>dlg.close(),
+ amb:()=>amb(1),wakeup:()=>amb(0),start:b=>start(b.dataset.d),open:()=>open(),switch:b=>{S0.cur=null;dlg.close();start(b.dataset.d)},close:closeP,finish:()=>finish(),force:()=>finish(1),shut:()=>dlg.close(),
  drop:()=>{S0.cur=null;save();dlg.close();closeP()},done:()=>{$('#sum').hidden=true;$('#sum').innerHTML='';document.body.style.overflow='';pick=null;render();scrollTo(0,0)},
  go:b=>goTo(+b.dataset.i),info:b=>info(b.dataset.k),check,pause:()=>{if(anim){if(anim.stop)anim.t0+=performance.now()-anim.stop,anim.stop=0;else anim.stop=performance.now()}},
  step:b=>{const r=b.closest('.set'),f=b.dataset.f,s=S0.cur.sets[+r.dataset.i][+r.dataset.j],e=day(S0.cur.day).ex[+r.dataset.i],v=Math.max(0,s[f]+b.dataset.s*(f=='k'?e.d.i:1));setVal(r,f,v);$(`input[data-f=${f}]`,r).value=fr(v,2).replace(/\s/g,'')},
