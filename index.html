@@ -1,145 +1,17 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Fiche prise de masse</title>
-<meta name="claude:search" content="Fiche de musculation en français pour une prise de masse, sur 4 séances plus une facultative. Chaque exercice a son schéma départ et arrivée, ses séries, son repos et une charge de départ conseillée. On coche ses séries, ce qui lance le minuteur de repos, et on note ses charges. Programme de salle, carnet d'entraînement.">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
-<meta name="apple-mobile-web-app-title" content="Prise de masse"><meta name="theme-color" content="#d7261e"><meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-title" content="Prise de masse"><meta name="theme-color" content="#101114"><meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#151515);--ink:light-dark(#161616,#f2f2f0);--soft:light-dark(#55554f,#b5b5ae);--pan:light-dark(#ececE8,#242423);--line:light-dark(#cfcfc9,#3d3d3a);--steel:light-dark(#8d8d88,#858580)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}html{scroll-padding-top:8px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,Arial,sans-serif;overflow-x:clip;padding-bottom:84px}
-.b{padding-inline:max(16px,calc(50vw - 600px))}
-h1,h2,h3,p,ul{margin:0}h1,h2{font-weight:850;font-stretch:120%;line-height:1.05}
-button,input{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.red{--c:#d7261e;--t:#fff}.blue{--c:#1c5fd0;--t:#fff}.yel{--c:#f5c400;--t:#161616}.grn{--c:#178a45;--t:#fff}.wht{--c:#ee7a1a;--t:#161616}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style></head><body>
-<style>
-header{background:#d7261e;color:#fff;padding-top:28px;overflow:hidden}
-header>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;gap:16px}
-h1{font-size:clamp(32px,6vw,52px)}header p{margin:12px 0 24px;max-width:40ch}
-#hero{display:block;width:100%;max-height:400px}
-nav{background:#161616;display:flex;gap:8px;padding-block:14px;justify-content:space-between}
-nav a{flex:1;max-width:150px;aspect-ratio:1;border-radius:50%;background:var(--c);color:var(--t);display:grid;place-content:center;text-align:center;text-decoration:none;font-weight:800;font-size:clamp(14px,2.4vw,22px);box-shadow:inset 0 0 0 5px #0003,inset 0 0 0 7px #fff5}
-@media(max-width:560px){header>div{grid-template-columns:minmax(0,1fr);gap:0}header p{margin-bottom:0}#hero{max-height:250px}}
-</style>
-<header class="b"><div><div><h1>Fiche prise de masse</h1><p>4 séances fixes, 1 facultative. Coche chaque série&nbsp;: le repos se lance tout seul.</p></div><svg id="hero" viewBox="10 22 140 120" role="img" aria-label="Position basse du squat, barre sur le haut du dos"></svg></div></header>
-<nav class="b" aria-label="Séances"><a class="red" href="#lundi">Lun</a><a class="blue" href="#mardi">Mar</a><a class="yel" href="#jeudi">Jeu</a><a class="grn" href="#vendredi">Ven</a><a class="wht" href="#samedi">Sam</a></nav>
-<style>
-.how{padding-block:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:20px 32px}
-.how h2{font-size:20px;margin-bottom:6px}
-.day>div:first-child{background:var(--c);color:var(--t);padding-block:18px}.day h2{font-size:32px}
-.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:32px 24px;padding-block:24px 44px}
-article{display:flex;flex-direction:column;gap:10px}article h3{font-size:20px;line-height:1.2;font-weight:800}
-.fig{display:grid;grid-template-columns:1fr 1fr;gap:4px}.fig svg{display:block;width:100%;background:var(--pan)}
-.fig span{font-size:13px;color:var(--soft)}
-dl{display:grid;grid-template-columns:auto 1fr auto;gap:0 18px;margin:0;border-block:1px solid var(--line);padding-block:8px}
-dl div{display:flex;flex-direction:column}dt{font-size:13px;color:var(--soft)}dd{margin:0;font-weight:800;font-size:17px;line-height:1.25}
-.tip{flex:1}.do{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.do button{width:44px;height:44px;border-radius:50%;border:2px solid var(--steel);background:none;font-weight:700;cursor:pointer}
-.do button[aria-pressed=true]{background:var(--c);color:var(--t);border-color:var(--c)}
-.do label{margin-left:auto;font-size:13px;color:var(--soft);display:flex;align-items:center;gap:6px}
-.do input{width:78px;height:44px;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--steel);border-radius:6px;padding:0 8px}
-#tm{position:fixed;inset:auto 0 0;background:#161616;color:#fff;border-top:1px solid #555;display:flex;align-items:center;gap:10px;padding-block:10px calc(10px + env(safe-area-inset-bottom,0px))}
-#tm b{font-size:30px;font-stretch:120%;font-variant-numeric:tabular-nums;line-height:44px}#tm span{flex:1;font-size:14px;line-height:1.2}
-#tm button{height:44px;padding:0 14px;border:1px solid #888;background:none;color:#fff;border-radius:6px;cursor:pointer}#tm.end{background:#f5c400;color:#161616}#tm.end button{color:#161616;border-color:#161616}#tm[hidden]{display:none}
-</style>
-<section class="how b">
-<div><h2>Choisir la charge</h2><p>Les charges sont des estimations pour un homme de 58 kg avec 3 à 4 mois de salle. La bonne est celle qui te laisse 1 à 2 répétitions en réserve, technique propre. Si tu soulèves déjà plus, garde tes charges.</p></div>
-<div><h2>S'échauffer</h2><p>Avant le premier gros exercice&nbsp;: 10 répétitions très légères, puis 6 à la moitié de ta charge, puis 3 aux trois quarts.</p></div>
-<div><h2>Progresser</h2><p>Haut de la fourchette atteint sur toutes les séries&nbsp;? Ajoute 2,5 kg, ou le plus petit palier possible. Une douleur vive&nbsp;: arrête l'exercice.</p></div>
-</section>
-<main id="days"></main>
-<div id="tm" class="b" hidden><b id="tt">0:00</b><span id="tn" aria-live="polite"></span><button id="tp">+30 s</button><button id="tx">Stop</button></div>
-<script>{
-const ln=(a,b,c,w)=>`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
-const ci=(p,r,f,x='')=>`<circle cx="${p[0]}" cy="${p[1]}" r="${r}" fill="${f}" ${x}/>`;
-const box=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="var(--steel)"/>`;
-const st='var(--steel)';
-// coude / genou calculés pour garder des membres de longueur constante
-function ik(a,b,l,g){let x=b[0]-a[0],y=b[1]-a[1],d=Math.hypot(x,y)||1;const m=Math.min(d,2*l-.5);x*=m/d;y*=m/d;const h=Math.sqrt(l*l-m*m/4);return[[a[0]+x/2-y/m*h*g,a[1]+y/2+x/m*h*g],[a[0]+x,a[1]+y]]}
-const plate=p=>ci(p,17,'var(--pl,#55554f)','stroke="var(--steel)" stroke-width="2"')+ci(p,4,'#ddd');
-const db=p=>ln([p[0]-7,p[1]],[p[0]+7,p[1]],st,4)+box(p[0]-11,p[1]-6,6,12)+box(p[0]+5,p[1]-6,6,12);
-function side(p,w){const{s,h}=p,I='var(--ink)',C=k=>w.includes(k)?'var(--c)':I;
- let[k,f]=p.k?[p.k,p.f]:ik(h,p.f,32,p.kg||-1),[e,m]=p.e?[p.e,p.w]:ik(s,p.w,22,p.eg||1);
- const L=Math.hypot(s[0]-h[0],s[1]-h[1]),hd=p.hd||[s[0]+(s[0]-h[0])/L*18,s[1]+(s[1]-h[1])/L*18],toe=p.t||[f[0]+11,f[1]+1];
- let o='';if(p.f2){const[a,b]=ik(h,p.f2,32,-1);o+=ln(h,a,C('th'),11)+ln(a,b,I,9)+ln(b,[b[0]+8,b[1]+4],I,7)}
- o+=ln(h,k,C('th'),12)+ln(k,f,C('sh'),9)+(p.nt?'':ln(f,toe,I,7))+ln(s,h,C('to'),16)+(w.includes('gl')?ci(h,10,'var(--c)'):'')+ci(hd,10,I);
- const g=p.g=='plate'?plate(p.at||m):p.g=='db'?db(m):'';
- // le bras passe devant le buste : liseré pour le détacher
- o+=ln(s,e,'var(--pan)',12)+ln(e,m,'var(--pan)',10)+ln(s,e,C('ua'),8)+ln(e,m,C('fa'),7);
- return(p.x?p.x(m,f):'')+(p.at?o+g:o+g)}
-function front(p,w){const I='var(--ink)',C=k=>w.includes(k)?'var(--c)':I,y=p.y,hy=p.hy;let o=ln([80,y-4],[80,y-12],I,9)+ci([80,y-20],10,I);
- for(const d of[-1,1]){const q=a=>[80+d*a[0],a[1]];
- o+=ln(q([8,hy]),q(p.k),I,12)+ln(q(p.k),q(p.f),I,9)+ln(q(p.f),q([p.f[0]+4,p.f[1]+1]),I,7)}
- o+=`<path d="M62 ${y}L98 ${y}L90 ${hy}L70 ${hy}Z" fill="${C('to')}" stroke="${C('to')}" stroke-width="8" stroke-linejoin="round"/>`;
- if(w.includes('tr'))o+=`<path d="M62 ${y-3}L76 ${y-13}L84 ${y-13}L98 ${y-3}L80 ${y+16}Z" fill="var(--c)"/>`;
- for(const d of[-1,1]){const q=a=>[80+d*a[0],a[1]],s=q([20,y+1]);
- o+=ln(s,q(p.e),C('ua'),8)+ln(q(p.e),q(p.w),I,7)+(w.includes('de')?ci(s,8,'var(--c)'):'')+(p.g=='db'?db(q(p.w)):'')}
- return(p.x?p.x():'')+o}
-const stand={s:[80,31],h:[78,74.5],f:[77,138]},F={y:44,hy:84,k:[11,110],f:[12,138],g:'db'};
-const bench=()=>box(26,101,90,6)+box(36,107,5,33)+box(100,107,5,33);
-const inc=()=>ln([40,66],[84,112],st,7)+ln([84,114],[104,116],st,7)+ln([84,116],[84,140],st,5);
-const seat=()=>box(62,30,36,70)+box(54,106,52,7)+box(77,113,6,27);
-const pd=y=>()=>ln([80,-16],[80,y],st,2)+box(56,102,48,6)+box(77,108,6,32);
-const pdb=y=>ln([40,y],[120,y],st,5);
-const lp=(m,f)=>ln([26,72],[52,124],st,7)+ln([52,126],[74,128],st,7)+ln([f[0]-8,f[1]-18],[f[0]+18,f[1]+12],st,7)+ln([68,138],[142,62],st,3);
-const lc=(m,f)=>box(24,100,88,6)+box(40,106,5,34)+box(96,106,5,34)+ln([114,94],[f[0],f[1]],st,3)+ci([f[0],f[1]-9],6,st);
-const step=()=>box(84,132,32,9);
-const cr=m=>box(28,118,58,6)+box(50,124,6,16)+box(124,96,5,44)+ln(m,[150,84],st,2)+ln([150,20],[150,140],st,5);
-const dip=()=>box(52,74,60,5)+box(106,74,5,66);
-const pu=m=>ln([118,-14],[118,140],st,5)+ln([104,-12],[118,-12],st,4)+ln([104,-12],m,st,2);
-const fp=m=>ln([146,-10],[146,140],st,5)+ln([146,30],m,st,2);
-const ht=()=>box(12,101,36,7)+box(18,108,5,32)+box(38,108,5,32);
-const mat=()=>box(14,138,130,4);
-const S=(a,b,w,t)=>({a,b,w,t});
-const D={
-bench:S({s:[60,91],h:[104,91],f:[126,138],w:[62,46],g:'plate',x:bench},{s:[60,91],h:[104,91],f:[126,138],w:[67,72],g:'plate',x:bench},['to','ua'],'Omoplates serrées, pieds au sol. Descends la barre au bas des pectoraux, puis pousse. Mets les sécurités.'),
-row:S({s:[100,64],h:[62,84],f:[76,138],w:[100,108],g:'plate'},{s:[100,64],h:[62,84],f:[76,138],w:[86,86],g:'plate'},['to','ua'],'Dos plat, buste penché et fixe. Tire la barre vers le nombril, coudes en arrière.'),
-ohp:S({y:52,hy:96,e:[34,66],w:[32,42],k:[22,106],f:[22,138],g:'db',x:seat},{y:52,hy:96,e:[25,28],w:[17,4],k:[22,106],f:[22,138],g:'db',x:seat},['de','ua'],'Dos calé, abdos serrés. Pousse au-dessus de la tête sans cambrer.'),
-pull:S({y:50,hy:94,e:[31,26],w:[38,2],k:[20,106],f:[20,138],x:()=>pd(2)()+pdb(2)},{y:50,hy:94,e:[36,66],w:[36,42],k:[20,106],f:[20,138],x:()=>pd(42)()+pdb(42)},['to','ua'],'Poitrine sortie. Amène la barre au haut des pectoraux, coudes vers le bas, et freine la remontée.'),
-lat:S({...F,e:[24,65],w:[25,86]},{...F,e:[41,47],w:[62,46]},['de'],'Coudes légèrement pliés. Monte à hauteur d\'épaule sans élan, descends lentement.'),
-squat:S({...stand,w:[88,34],g:'plate',at:[76,32]},{s:[80,72],h:[52,108],f:[76,138],w:[89,74],g:'plate',at:[78,72]},['th','gl'],'Pieds largeur d\'épaules. Descends cuisses au moins parallèles au sol, dos gainé, talons au sol.'),
-rdl:S({...stand,w:[84,78],g:'plate'},{s:[101,62],h:[58,80],f:[76,138],w:[90,104],g:'plate'},['th','gl'],'Genoux à peine pliés. Recule les hanches, barre le long des jambes, dos plat. Stop quand les ischios tirent.'),
-press:S({s:[40,82],h:[62,116],f:[108,74],w:[66,118],t:[115,82],x:lp},{s:[40,82],h:[62,116],f:[88,92],w:[66,118],t:[95,100],x:lp},['th','gl'],'Bas du dos collé au siège. Descends sans décoller les fesses, remonte sans verrouiller les genoux.'),
-curlL:S({s:[38,90],h:[82,90],k:[114,91],f:[146,94],nt:1,w:[46,122],x:lc},{s:[38,90],h:[82,90],k:[114,91],f:[110,60],nt:1,w:[46,122],x:lc},['th'],'Hanches plaquées au banc. Ramène les talons vers les fesses, retour en 3 secondes.'),
-calf:S({s:[82,28],h:[80,71.5],f:[80,135],t:[92,129],w:[96,38],x:step},{s:[82,13],h:[81,56.5],f:[82,120],t:[93,128],w:[96,24],x:step},['sh'],'Avant du pied sur la marche. Étire en bas, monte le plus haut possible, tiens 1 seconde.'),
-incl:S({s:[62,76],h:[92,106],f:[124,138],w:[66,30],g:'db',x:inc},{s:[62,76],h:[92,106],f:[124,138],w:[76,58],g:'db',x:inc},['to','ua'],'Dossier à 30°. Descends les haltères au niveau du haut des pectoraux, pousse en les rapprochant.'),
-crow:S({s:[70,67],h:[62,109],f:[116,112],t:[118,100],w:[112,82],x:cr},{s:[58,65],h:[62,109],f:[116,112],t:[118,100],w:[74,90],x:cr},['to','ua'],'Buste droit. Tire la poignée vers le ventre, serre les omoplates 1 seconde.'),
-dips:S({s:[78,31],h:[76,75],f:[54,112],t:[46,118],w:[80,75],x:dip},{s:[85,56],h:[72,98],f:[48,130],t:[40,134],w:[80,75],x:dip},['to','ua'],'Buste un peu penché. Descends jusqu\'à l\'angle droit du coude, pas plus. Trop dur ? Machine assistée ou écarté poulie.'),
-curl:S({...stand,e:[78,53],w:[84,78],g:'db'},{...stand,e:[78,53],w:[95,43],g:'db'},['ua'],'Coudes collés au corps, sans balancer le buste. Descends en 2 à 3 secondes.'),
-push:S({...stand,e:[78,53],w:[97,46],x:pu},{...stand,e:[78,53],w:[89,77],x:pu},['ua'],'Coudes fixes contre les côtes. Tends complètement les bras, retiens la remontée.'),
-hip:S({s:[42,93],h:[74,122],f:[110,138],w:[74,108],g:'plate',at:[78,110],x:ht},{s:[42,93],h:[86,92],f:[110,138],w:[82,82],g:'plate',at:[88,80],x:ht},['gl','th'],'Haut du dos sur le banc, mousse sur la barre. Monte jusqu\'à l\'alignement et serre les fessiers 1 seconde.'),
-lunge:S({...stand,w:[82,79],g:'db'},{s:[79,60],h:[78,104],f:[104,138],f2:[40,132],w:[80,105],g:'db'},['th','gl'],'Grand pas en avant, buste droit. Le genou arrière frôle le sol, pousse sur le talon avant.'),
-abs:S({s:[42,129],h:[86,129],f:[122,137],w:[28,120],x:mat},{s:[53,104],h:[86,129],f:[122,137],w:[46,88],x:mat},['to'],'Enroule le haut du dos en soufflant, bas du dos au sol. Ne tire pas sur la nuque.'),
-face:S({s:[64,38],h:[62,80],f:[60,138],w:[107,32],x:fp},{s:[64,38],h:[62,80],f:[60,138],e:[43,36],w:[60,20],x:fp},['ua'],'Corde à hauteur du visage. Tire vers le front, coudes hauts et écartés.'),
-shrug:S({...F,y:50,e:[25,71],w:[25,92]},{...F,y:43,e:[25,62],w:[25,83]},['tr'],'Bras tendus. Monte les épaules vers les oreilles, tiens 1 seconde, sans les rouler.')};
-const L='2 à 3 min',M='60 à 90 s';
-// dessin, nom, séries, répétitions, charge, repos, durée minuteur
-const P=[['lundi','Lundi','Haut du corps, lourd','red',[
-['bench','Développé couché',4,'6-8','35 à 42,5 kg',L,150],['row','Rowing barre',4,'6-8','35 à 42,5 kg',L,150],['ohp','Développé militaire haltères',3,'8-10','2 x 10 à 14 kg',L,120],['pull','Tirage vertical',3,'8-10','35 à 45 kg',L,120],['lat','Élévations latérales',3,'12-15','2 x 4 à 6 kg',M,75]]],
-['mardi','Mardi','Bas du corps, lourd','blue',[
-['squat','Squat',4,'6-8','45 à 57,5 kg',L,180],['rdl','Soulevé de terre roumain',3,'8-10','40 à 55 kg',L,150],['press','Presse à cuisses',3,'10-12','80 à 110 kg',L,120],['curlL','Leg curl allongé',3,'10-12','20 à 30 kg',M,90],['calf','Mollets debout',4,'10-15','30 à 50 kg',M,60]]],
-['jeudi','Jeudi','Haut du corps, volume','yel',[
-['incl','Développé incliné haltères',4,'8-12','2 x 12 à 16 kg',L,120],['crow','Tirage horizontal',4,'8-12','35 à 45 kg',L,120],['dips','Dips',3,'10-12','Poids du corps',M,90],['lat','Élévations latérales',4,'12-15','2 x 4 à 6 kg',M,60],['curl','Curl biceps haltères',3,'10-12','2 x 7 à 10 kg',M,75],['push','Extension triceps poulie',3,'10-12','12 à 20 kg',M,75]]],
-['vendredi','Vendredi','Bas du corps, volume','grn',[
-['press','Presse ou hack squat',4,'8-12','80 à 110 kg (presse)',L,150],['hip','Hip thrust',3,'8-12','50 à 70 kg',L,120],['lunge','Fentes haltères',3,'10 / jambe','2 x 8 à 12 kg',M,90],['curlL','Leg curl allongé',3,'12','20 à 27,5 kg',M,75],['abs','Crunch',3,'10-15','0 à 5 kg',M,60]]],
-['samedi','Samedi','Facultatif, 40 min. Saute-la si tu es fatigué.','wht',[
-['ohp','Développé militaire haltères',3,'12','2 x 8 à 12 kg',M,90],['face','Face pull',3,'12','12 à 20 kg',M,75],['shrug','Shrugs haltères',3,'12','2 x 16 à 22 kg',M,75],['curl','Curl marteau',3,'12','2 x 7 à 10 kg',M,60],['push','Extension triceps poulie',3,'12','12 à 18 kg',M,60]]]];
-const pose=(p,w)=>p.y?front(p,w):side(p,w),$=i=>document.getElementById(i);
-const fl='<line x1="0" y1="143" x2="160" y2="143" stroke="var(--steel)" stroke-width="3"/>';
-const svg=(x,a)=>`<div><svg viewBox="0 -20 160 166" role="img" aria-label="${a}">${fl}${x}</svg><span>${a}</span></div>`;
-const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
-const now=new Date().toLocaleDateString('fr-CA'),kg=load('fiche-kg',{});let done=load('fiche-done',{});if(done.d!==now)done={d:now};
-$('days').innerHTML=P.map(([id,n,sub,c,ex])=>`<section class="day ${c}" id="${id}"><div class="b"><h2>${n}</h2><p>${sub}</p></div><div class="list b">${ex.map((e,i)=>{const d=D[e[0]],k=id+'-'+i;return`<article><h3>${e[1]}</h3><div class="fig">${svg(pose(d.a,d.w),'Départ')}${svg(`<g opacity=".13">${pose({...d.a,x:0},[])}</g>`+pose(d.b,d.w),'Arrivée')}</div><dl><div><dt>Séries</dt><dd>${e[2]} x ${e[3]}</dd></div><div><dt>Charge conseillée</dt><dd>${e[4]}</dd></div><div><dt>Repos</dt><dd>${e[5]}</dd></div></dl><p class="tip">${d.t}</p><div class="do">${Array.from({length:e[2]},(_,j)=>`<button id="${k}-${j}" data-r="${e[6]}" data-n="${e[1]}" aria-label="Série ${j+1}" aria-pressed="${!!done[k+'-'+j]}">${j+1}</button>`).join('')}<label>Ta charge <input id="${k}-kg" inputmode="decimal" placeholder="kg" autocomplete="off"></label></div></article>`}).join('')}</div></section>`).join('');
-$('hero').innerHTML=`<g style="--ink:#fff;--c:#161616;--pan:#d7261e;--steel:#f3b5b1;--pl:#f5c400">${fl}${pose(D.squat.b,D.squat.w)}</g>`;
-document.querySelectorAll('.do input').forEach(i=>{i.value=kg[i.id]||'';i.oninput=()=>{kg[i.id]=i.value;save('fiche-kg',kg)}});
-let end=0,iv;
-const tick=()=>{const r=Math.max(0,Math.ceil((end-Date.now())/1000));$('tt').textContent=`${Math.floor(r/60)}:${String(r%60).padStart(2,'0')}`;if(!r){clearInterval(iv);$('tm').classList.add('end');$('tn').textContent='Repos terminé, série suivante'}};
-const go=(s,n)=>{end=Date.now()+s*1000;$('tm').hidden=false;$('tm').classList.remove('end');$('tn').textContent=n;clearInterval(iv);iv=setInterval(tick,250);tick()};
-$('days').onclick=e=>{const b=e.target.closest('button');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);done[b.id]=on;save('fiche-done',done);if(on)go(+b.dataset.r,'Repos : '+b.dataset.n)};
-$('tp').onclick=()=>go(Math.max(0,(end-Date.now())/1000)+30,'Repos prolongé');
-$('tx').onclick=()=>{clearInterval(iv);$('tm').hidden=true};
-}</script><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})</script></body></html>
+<link rel="stylesheet" href="style.css"></head><body>
+<main id="view"></main>
+<button id="resume" data-a="open" hidden></button>
+<nav id="tabs" aria-label="Navigation"></nav>
+<section id="player" aria-label="Séance en cours" hidden></section>
+<section id="sum" aria-label="Résumé de la séance" hidden></section>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status"></div>
+<script src="figures.js"></script><script src="programme.js"></script><script src="app.js"></script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
+</body></html>
