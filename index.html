@@ -8,10 +8,12 @@
 <main id="view"></main>
 <button id="resume" data-a="open" hidden></button>
 <nav id="tabs" aria-label="Navigation"></nav>
+<section id="onb" aria-label="Choisir son objectif" hidden></section>
 <section id="player" aria-label="Séance en cours" hidden></section>
 <section id="sum" aria-label="Résumé de la séance" hidden></section>
 <button id="amb" data-a="wakeup" hidden><span class="in"><i class="lamp"></i><span id="am-l"></span><b class="num" id="am-t"></b><span id="am-n"></span></span><span id="am-w"></span></button>
 <dialog id="dlg"></dialog>
+<input type="file" id="file" accept=".json,application/json" hidden>
 <div id="toast" role="status"></div>
 <script src="figures.js"></script><script src="programme.js"></script><script src="app.js"></script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
